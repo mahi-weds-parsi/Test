@@ -1,0 +1,92 @@
+name: Brand Selector (Boolean Inputs)
+
+on:
+  workflow_dispatch:
+    inputs:
+      smartstp:
+        type: boolean
+        description: smartstp
+        default: false
+      smartstp_latam:
+        type: boolean
+        description: smartstp-latam
+        default: false
+      algobi:
+        type: boolean
+        description: algobi
+        default: false
+      bxbmarket:
+        type: boolean
+        description: bxbmarket
+        default: false
+      tg_gcc:
+        type: boolean
+        description: tg-gcc
+        default: false
+      capitalix:
+        type: boolean
+        description: capitalix
+        default: false
+      latam:
+        type: boolean
+        description: latam
+        default: false
+      finnso:
+        type: boolean
+        description: finnso
+        default: false
+      firstecn:
+        type: boolean
+        description: firstecn
+        default: false
+      capplace:
+        type: boolean
+        description: capplace
+        default: false
+      suxxessfx:
+        type: boolean
+        description: suxxessfx
+        default: false
+      tradgrip:
+        type: boolean
+        description: tradgrip
+        default: false
+      fxroad_latam:
+        type: boolean
+        description: fxroad-latam
+        default: false
+      fxroad:
+        type: boolean
+        description: fxroad
+        default: false
+
+jobs:
+  process-brands:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate GitHub Summary
+        run: |
+          echo "## ✅ Selected Brands" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          add_brand () {
+            echo "- $1" >> $GITHUB_STEP_SUMMARY
+          }
+
+          [[ "${{ github.event.inputs.smartstp }}" == "true" ]] && add_brand "smartstp"
+          [[ "${{ github.event.inputs.smartstp_latam }}" == "true" ]] && add_brand "smartstp-latam"
+          [[ "${{ github.event.inputs.algobi }}" == "true" ]] && add_brand "algobi"
+          [[ "${{ github.event.inputs.bxbmarket }}" == "true" ]] && add_brand "bxbmarket"
+          [[ "${{ github.event.inputs.tg_gcc }}" == "true" ]] && add_brand "tg-gcc"
+          [[ "${{ github.event.inputs.capitalix }}" == "true" ]] && add_brand "capitalix"
+          [[ "${{ github.event.inputs.latam }}" == "true" ]] && add_brand "latam"
+          [[ "${{ github.event.inputs.finnso }}" == "true" ]] && add_brand "finnso"
+          [[ "${{ github.event.inputs.firstecn }}" == "true" ]] && add_brand "firstecn"
+          [[ "${{ github.event.inputs.capplace }}" == "true" ]] && add_brand "capplace"
+          [[ "${{ github.event.inputs.suxxessfx }}" == "true" ]] && add_brand "suxxessfx"
+          [[ "${{ github.event.inputs.tradgrip }}" == "true" ]] && add_brand "tradgrip"
+          [[ "${{ github.event.inputs.fxroad_latam }}" == "true" ]] && add_brand "fxroad-latam"
+          [[ "${{ github.event.inputs.fxroad }}" == "true" ]] && add_brand "fxroad"
+
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "_Generated at $(date)_" >> $GITHUB_STEP_SUMMARY
